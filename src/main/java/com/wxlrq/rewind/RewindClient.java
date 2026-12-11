@@ -23,7 +23,6 @@ public final class RewindClient implements ClientModInitializer {
     private static Properties config;
     private static Process recorder;
     private static boolean previousSaveDown, previousToggleDown;
-    private static boolean autoStarted;
 
     @Override
     public void onInitializeClient() {
@@ -39,10 +38,6 @@ public final class RewindClient implements ClientModInitializer {
                 previousSaveDown = false;
                 previousToggleDown = false;
                 return;
-            }
-            if (!autoStarted) {
-                autoStarted = true;
-                startBuffer();
             }
             boolean focused = client.currentScreen == null;
             long window = client.getWindow().getHandle();
