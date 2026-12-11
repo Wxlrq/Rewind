@@ -4,6 +4,10 @@ plugins {
 group = 'com.wxlrq'
 version = '0.1.0'
 base { archivesName = 'Rewind' }
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.11'
     mappings 'net.fabricmc:yarn:1.21.11+build.3:v2'
