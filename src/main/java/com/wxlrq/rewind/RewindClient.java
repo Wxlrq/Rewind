@@ -154,10 +154,47 @@ public final class RewindClient implements ClientModInitializer {
                     "-reset_timestamps", "1", "-segment_format", "mp4",
                     bufferDir.resolve("part-%03d.mp4").toString()
             ));
-            recorder = new ProcessBuilder(command).redirectErrorStream(true)
-                    .redirectOutput(logFile.toFile()).start();
-            say("Instant buffer started. Ctrl+G saves the last " +
-                    number("duration", 30, 15, 120) + " seconds.");
+            Files.writeString(logFile, "Rewind FFmpeg startup\\nAudio source: " + audio
+                    + "\\nDisplay: " + display + "\\nCapture: " + width + "x" + height + " @ " + fps + " FPS\\n",
+                    StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+
+            // OneClient can inherit a stale PulseAudio source name. Try the detected
+            // monitor first, then PulseAudio's default-monitor alias if it exits.
+            List<String> audioCandidates = new ArrayList<>();
+            audioCandidates.add(audio);
+            if (!"@DEFAULT_MONITOR@".equals(audio)) audioCandidates.add("@DEFAULT_MONITOR@");
+
+            IOException startupError = null;
+            for (String candidate : audioCandidates) {
+                List<String> attempt = new ArrayList<>(command);
+                int inputIndex = attempt.indexOf(audio);
+                if (inputIndex >= 0) attempt.set(inputIndex, candidate);
+
+                log("Starting FFmpeg with PulseAudio source: " + candidate);
+                ProcessBuilder builder = new ProcessBuilder(attempt).redirectErrorStream(true)
+                        .redirectOutput(ProcessBuilder.Redirect.appendTo(logFile.toFile()));
+                try {
+                    Process started = builder.start();
+                    if (started.waitFor(2, TimeUnit.SECONDS)) {
+                        int exit = started.exitValue();
+                        log("FFmpeg exited during startup with code " + exit
+                                + " (audio source: " + candidate + ")");
+                        startupError = new IOException("FFmpeg exited with code " + exit
+                                + " using audio source " + candidate);
+                        continue;
+                    }
+                    recorder = started;
+                    say("Instant buffer started. Ctrl+G saves the last " +
+                            number("duration", 30, 15, 120) + " seconds.");
+                    return;
+                } catch (IOException e) {
+                    startupError = e;
+                    log("FFmpeg launch failed with audio source " + candidate + ": " + e);
+                }
+            }
+            recorder = null;
+            say("Capture failed during startup. Check Rewind/ffmpeg.log for the exact FFmpeg error.");
+            if (startupError != null) log("All FFmpeg startup attempts failed: " + startupError);
         } catch (IOException e) {
             say("Capture failed. Install FFmpeg and check X11/PulseAudio. See Rewind/ffmpeg.log.");
             log("Recorder start failed: " + e);
