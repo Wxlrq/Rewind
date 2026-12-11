@@ -60,6 +60,7 @@ public final class RewindClient implements ClientModInitializer {
             previousSaveDown = saveDown;
             previousToggleDown = toggleDown;
         });
+    }
 
     private static void loadConfig() {
         config = new Properties();
