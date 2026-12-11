@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rewind",
+  "version": "${version}",
+  "name": "Rewind",
+  "description": "Lightweight instant desktop clips for Minecraft with embedded audio.",
+  "authors": ["Wxlrq"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.wxlrq.rewind.RewindClient"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
