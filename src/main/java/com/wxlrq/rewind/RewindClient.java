@@ -175,7 +175,15 @@ public final class RewindClient implements ClientModInitializer {
                         .redirectOutput(ProcessBuilder.Redirect.appendTo(logFile.toFile()));
                 try {
                     Process started = builder.start();
-                    if (started.waitFor(2, TimeUnit.SECONDS)) {
+                    boolean exited;
+                    try {
+                        exited = started.waitFor(2, TimeUnit.SECONDS);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        started.destroyForcibly();
+                        throw new IOException("Interrupted while checking FFmpeg startup", interrupted);
+                    }
+                    if (exited) {
                         int exit = started.exitValue();
                         log("FFmpeg exited during startup with code " + exit
                                 + " (audio source: " + candidate + ")");
