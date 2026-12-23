@@ -1,5 +1,6 @@
 {
-  "key.recorder.toggle": "Start / Stop Recording",
-  "key.recorder.replay": "Save Last 30 Seconds",
-  "category.recorder": "Recorder"
+  "category.recorder": "Recorder",
+  "key.recorder.toggle": "Toggle Recording",
+  "key.recorder.replay": "Save Instant Replay",
+  "key.recorder.config": "Open Recorder Settings"
 }
