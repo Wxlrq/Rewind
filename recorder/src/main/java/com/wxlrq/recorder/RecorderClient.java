@@ -19,9 +19,9 @@ public final class RecorderClient implements ClientModInitializer {
         KeyBinding toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.recorder.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY));
         KeyBinding replay = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.recorder.replay", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.recorder"));
+                "key.recorder.replay", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY));
         KeyBinding config = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.recorder.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, "category.recorder"));
+                "key.recorder.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, CATEGORY));
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> RecorderEngine.shutdown());
 
