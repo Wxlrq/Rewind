@@ -1,7 +1,8 @@
-name: Build Rewind
+name: Build Rewind and Recorder
 on:
   push:
-    branches: [ main ]
+    branches: [ main, recorder-mod ]
+  pull_request:
   workflow_dispatch:
 jobs:
   build:
@@ -15,11 +16,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: Build mod
+      - name: Build both mods
         run: gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: Rewind-0.2.0
-          path: build/libs/*.jar
+          name: Rewind-and-Recorder
+          path: |
+            build/libs/*.jar
+            recorder/build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
