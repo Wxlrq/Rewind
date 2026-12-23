@@ -169,7 +169,7 @@ final class RecorderEngine {
             StringBuilder concat = new StringBuilder();
             for (Path part : recent) {
                 String safePath = part.toAbsolutePath().toString().replace("'", "'\\''");
-                concat.append("file '").append(safePath).append("'\\n");
+                concat.append("file '").append(safePath).append("'\n");
             }
             Files.writeString(listFile, concat, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
