@@ -17,12 +17,18 @@ public final class RecorderClient implements ClientModInitializer {
                 "key.recorder.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, "category.recorder"));
         KeyBinding replay = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.recorder.replay", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.recorder"));
+        KeyBinding config = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.recorder.config", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_O, "category.recorder"));
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> RecorderEngine.shutdown());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggle.wasPressed()) RecorderEngine.toggleNormalRecording();
             while (replay.wasPressed()) RecorderEngine.saveInstantReplay();
+            while (config.wasPressed()) {
+                if (client.currentScreen == null)
+                    client.setScreen(new RecorderConfigScreen(null));
+            }
         });
     }
 }
